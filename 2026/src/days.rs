@@ -2,10 +2,12 @@ use crate::utility;
 
 mod day_1;
 mod day_2;
+mod day_3;
 
 const DAYS: &[(u8, fn())] = &[
     (day_1::Day1::DAY, day_1::Day1::solve),
     (day_2::Day2::DAY, day_2::Day2::solve),
+    (day_3::Day3::DAY, day_3::Day3::solve),
 ];
 
 pub fn solve(day: u8) {
