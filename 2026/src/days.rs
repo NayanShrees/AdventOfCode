@@ -1,8 +1,12 @@
 use crate::utility;
 
-pub mod day_1;
+mod day_1;
+mod day_2;
 
-const DAYS: &[(u8, fn())] = &[(day_1::Day1::DAY, day_1::Day1::solve)];
+const DAYS: &[(u8, fn())] = &[
+    (day_1::Day1::DAY, day_1::Day1::solve),
+    (day_2::Day2::DAY, day_2::Day2::solve),
+];
 
 pub fn solve(day: u8) {
     match DAYS.iter().find(|(d, _)| *d == day) {
