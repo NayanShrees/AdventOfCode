@@ -1,10 +1,20 @@
-module Day1 (solution, partOne, partTwo) where
+module Days.Day1 (solution, part1, part2) where
 
-import AoC (Solution (..))
 import Data.Bifunctor (first)
 import Data.Char (digitToInt, isDigit)
 import Data.List (find, isPrefixOf, tails)
 import Data.Maybe (listToMaybe, mapMaybe)
+
+import AoC (Solution (..))
+
+solution :: Solution
+solution = Solution part1 part2
+
+part1 :: String -> String
+part1 fileData = show (sum (mapMaybe getFirstAndLastDigit (lines fileData)))
+
+part2 :: String -> String
+part2 fileData = show (sum (mapMaybe getFirstAndLastNumber (lines fileData)))
 
 numbersMap :: [(String, Int)]
 numbersMap =
@@ -46,15 +56,3 @@ getFirstAndLastNumber line = do
     firstDigit <- firstOccurence numbersMap line
     lastDigit <- firstOccurence (map (first reverse) numbersMap) (reverse line)
     return (firstDigit * 10 + lastDigit)
-
-solution :: Solution
-solution = Solution{part1, part2}
-  where
-    part1 = partOne
-    part2 = partTwo
-
-partOne :: String -> String
-partOne fileData = show (sum (mapMaybe getFirstAndLastDigit (lines fileData)))
-
-partTwo :: String -> String
-partTwo fileData = show (sum (mapMaybe getFirstAndLastNumber (lines fileData)))

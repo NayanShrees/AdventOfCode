@@ -3,24 +3,28 @@ module Main (main) where
 import Data.Maybe (fromMaybe)
 import System.Environment (getArgs)
 import System.Exit (die)
-import Text.Printf (printf)
 import Text.Read (readMaybe)
 
-import AoC (Solution (..))
-import qualified Day1
-
-solutions :: [(Int, Solution)]
-solutions = [(1, Day1.solution)]
+import AoC (inputFile, runDay)
+import Days (solutions)
 
 main :: IO ()
-main = do
-    (day, file) <-
-        getArgs >>= \case
-            [d] -> pure (d, Nothing)
-            [d, f] -> pure (d, Just f)
-            _ -> die "usage: aoc [DAY] [INPUT_FILE]"
-    n <- maybe (die ("Not a day number: " <> day)) pure (readMaybe day)
-    sol <- maybe (die (printf "Day %d not solved yet" n)) pure (lookup n solutions)
-    input <- readFile (fromMaybe (printf "input/day_%d.txt" n) file)
-    putStrLn ("Part 1: " <> part1 sol input)
-    putStrLn ("Part 2: " <> part2 sol input)
+main =
+    getArgs >>= \case
+        [] -> mapM_ run solutions
+        [day] -> runOne day Nothing
+        [day, file] -> runOne day (Just file)
+        _ -> usage
+  where
+    run (day, solution) = runDay day solution (inputFile day)
+
+runOne :: String -> Maybe FilePath -> IO ()
+runOne arg file = do
+    day <- maybe usage pure (readMaybe arg)
+    solution <-
+        maybe (die ("Day " <> show day <> " isn't solved yet.")) pure $
+            lookup day solutions
+    runDay day solution (fromMaybe (inputFile day) file)
+
+usage :: IO a
+usage = die "usage: aoc [DAY] [INPUT_FILE]"
