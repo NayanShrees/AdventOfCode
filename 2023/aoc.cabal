@@ -74,6 +74,7 @@ library
   exposed-modules:
     AoC
     Day1
+    Day2
 
   -- Modules included in this library but not exported.
   -- other-modules:
@@ -116,6 +117,7 @@ test-suite aoc-test
   -- cabal-gild: discover test --exclude=test/Spec.hs
   other-modules:
     Day1Spec
+    Day2Spec
 
   other-modules:
     PackageInfo_aoc
