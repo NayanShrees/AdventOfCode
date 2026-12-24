@@ -33,8 +33,8 @@ trait Day {
         let example_data: String = utility::read_file(day, true);
         let data: String = utility::read_file(day, false);
         println!("Part 1 example: {}", Self::part_1(&example_data));
-        println!("Part 1: {}", Self::part_1(&data));
-        println!("Part 2 example: {}", Self::part_2(&example_data));
-        println!("Part 2: {}", Self::part_2(&data));
+        // println!("Part 1: {}", Self::part_1(&data));
+        // println!("Part 2 example: {}", Self::part_2(&example_data));
+        // println!("Part 2: {}", Self::part_2(&data));
     }
 }
