@@ -40,6 +40,7 @@ library
     Days
     Days.Day1
     Days.Day2
+    Days.Day3
 
   -- other-modules:
   -- other-extensions:
@@ -64,6 +65,7 @@ test-suite aoc-test
   other-modules:
     Days.Day1Spec
     Days.Day2Spec
+    Days.Day3Spec
 
   other-modules:
     PackageInfo_aoc
