@@ -1,0 +1,80 @@
+cabal-version: 3.14
+name: aoc
+version: 0.1.0.0
+synopsis: Advent of Code 2026
+-- description:
+license: GPL-3.0-only
+license-file: LICENSE
+author: Nayan Shrees
+maintainer: nayan@nayanshrees.com
+-- copyright:
+build-type: Simple
+extra-doc-files:
+  CHANGELOG.md
+  README.md
+
+common rts-options
+  ghc-options:
+    -threaded
+    -rtsopts
+    -with-rtsopts=-N
+
+common shared
+  default-language:
+    GHC2024
+
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Widentities
+    -Wredundant-constraints
+
+  build-depends:
+    base ^>=4.21.3.0
+
+library
+  import: shared
+  -- cabal-gild: discover lib
+  exposed-modules:
+    AoC
+    Days
+    Days.Day1
+    Days.Day2
+
+  -- other-modules:
+  -- other-extensions:
+  hs-source-dirs: lib
+  build-depends: deepseq
+
+executable aoc
+  import: shared
+  import: rts-options
+  main-is: Main.hs
+  -- other-modules:
+  -- other-extensions:
+  build-depends:
+    aoc
+
+  hs-source-dirs: app
+
+test-suite aoc-test
+  import: shared
+  import: rts-options
+  -- cabal-gild: discover test --exclude=test/Spec.hs
+  other-modules:
+    Days.Day1Spec
+    Days.Day2Spec
+
+  other-modules:
+    PackageInfo_aoc
+
+  -- other-extensions:
+  autogen-modules:
+    PackageInfo_aoc
+
+  type: exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is: Spec.hs
+  build-depends:
+    aoc,
+    hspec,
